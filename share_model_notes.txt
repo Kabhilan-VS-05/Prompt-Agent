@@ -1,0 +1,17 @@
+Project-local Ollama setup
+
+1. Copy models into this folder:
+   powershell -ExecutionPolicy Bypass -File .\copy_model_store_local.ps1
+
+2. Start Ollama using the local model store:
+   powershell -ExecutionPolicy Bypass -File .\start_ollama_local.ps1
+
+3. Run the project:
+   python app.py --input "Summarize this hiring note" --file sample_note.txt
+   python chat_agent.py --message "Hi"
+
+Notes:
+- The model store lives in .\ollama_models
+- The common project model is llama3.2:latest
+- Sharing this project folder will also share the local model files if the folder is copied completely
+- Real external actions like SMTP still need their own config and internet access

@@ -1,0 +1,149 @@
+{
+  "slotdemo2": {
+    "task_spec": {
+      "user_goal": "send a message",
+      "action_types": [
+        "communicate"
+      ],
+      "task_complexity": "single_step",
+      "trigger_type": "manual",
+      "trigger_details": "",
+      "approval_required": true,
+      "required_inputs": [
+        "recipient",
+        "message_body"
+      ],
+      "provided_inputs": {
+        "input_text": "Send a message to kabhilanvs.23msc@kongu.edu",
+        "recipient": "kabhilanvs.23msc@kongu.edu",
+        "message_body": "",
+        "subject": "",
+        "file_path": ""
+      },
+      "missing_inputs": [
+        "message_body"
+      ],
+      "needs_external_tools": true,
+      "external_tool_hints": [
+        "smtp"
+      ],
+      "specialization_tags": [
+        "email"
+      ],
+      "notes": "",
+      "execution_preference": "execute"
+    },
+    "original_user_input": "Send a message to kabhilanvs.23msc@kongu.edu"
+  },
+  "agent-ff5e582f": {
+    "task_spec": {
+      "user_goal": "Book a ticket",
+      "action_types": [
+        "execute_workflow"
+      ],
+      "task_complexity": "single_step",
+      "trigger_type": "manual",
+      "trigger_details": "",
+      "approval_required": false,
+      "required_inputs": [
+        "recipient",
+        "message_body",
+        "subject",
+        "file_path"
+      ],
+      "provided_inputs": {
+        "input_text": "i want to book ticket",
+        "recipient": "",
+        "message_body": "why ?",
+        "subject": "",
+        "file_path": ""
+      },
+      "missing_inputs": [
+        "recipient",
+        "subject",
+        "file_path"
+      ],
+      "needs_external_tools": true,
+      "external_tool_hints": [
+        "external_api_or_service"
+      ],
+      "specialization_tags": [],
+      "notes": "",
+      "execution_preference": "execute",
+      "field_definitions": [
+        {
+          "name": "file_path",
+          "type": "file",
+          "label": "Attach a File (Optional)",
+          "placeholder": "",
+          "required": false
+        }
+      ],
+      "agent_id": "ff5e582f",
+      "knowledge_enabled": false
+    },
+    "original_user_input": "i want to book ticket"
+  },
+  "45f10b3a": {
+    "task_spec": {
+      "user_goal": "Send a message to kabhilanvs.23msc@kongu.edu",
+      "action_types": [
+        "communicate"
+      ],
+      "task_complexity": "single_step",
+      "trigger_type": "manual",
+      "trigger_details": "",
+      "approval_required": false,
+      "required_inputs": [
+        "recipient",
+        "message_body",
+        "subject"
+      ],
+      "provided_inputs": {
+        "input_text": "Send a message to kabhilanvs.23msc@kongu.edu",
+        "recipient": "kabhilanvs.23msc@kongu.edu",
+        "message_body": "Hello from thread one",
+        "subject": "",
+        "file_path": ""
+      },
+      "missing_inputs": [
+        "subject"
+      ],
+      "needs_external_tools": true,
+      "external_tool_hints": [
+        "smtp"
+      ],
+      "specialization_tags": [
+        "communication"
+      ],
+      "notes": "",
+      "execution_preference": "execute",
+      "field_definitions": [
+        {
+          "name": "recipient",
+          "type": "text",
+          "label": "Recipient Email",
+          "placeholder": "Enter recipient email address",
+          "required": true
+        },
+        {
+          "name": "message_body",
+          "type": "textarea",
+          "label": "Message Body",
+          "placeholder": "Write your message here",
+          "required": true
+        },
+        {
+          "name": "subject",
+          "type": "text",
+          "label": "Subject",
+          "placeholder": "Enter subject of the email",
+          "required": true
+        }
+      ],
+      "agent_id": "dcc2408d",
+      "knowledge_enabled": false
+    },
+    "original_user_input": "Send a message to kabhilanvs.23msc@kongu.edu"
+  }
+}

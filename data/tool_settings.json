@@ -1,0 +1,8 @@
+{
+  "email": {
+    "smtp_host": "smtp.gmail.com",
+    "smtp_port": 587,
+    "sender_email": "kabhilan2905@gmail.com",
+    "app_password": "nlrm vjkv qabf klyi"
+  }
+}

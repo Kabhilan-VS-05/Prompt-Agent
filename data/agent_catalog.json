@@ -1,0 +1,525 @@
+[
+  {
+    "id": "5817427e",
+    "name": "an agent for movie ticket booking",
+    "goal": "Book a movie ticket",
+    "primary_action": "execute_workflow",
+    "task_complexity": "single_step",
+    "trigger_type": "manual",
+    "trigger_details": "",
+    "approval_required": false,
+    "required_inputs": [
+      "input_text"
+    ],
+    "missing_inputs": [],
+    "tools": [
+      "browser_apply_linkedin_action"
+    ],
+    "workflow_steps": [
+      "trigger:manual",
+      "interpret_request",
+      "plan_tools",
+      "apply_behavior_policy",
+      "execute_workflow -> browser_apply_linkedin_action"
+    ],
+    "runtime_fields": [
+      {
+        "name": "input_text",
+        "type": "textarea",
+        "label": "Booking details",
+        "placeholder": "Describe the trip, ticket type, and any preferences",
+        "required": true
+      },
+      {
+        "name": "origin",
+        "type": "text",
+        "label": "From",
+        "placeholder": "Starting place or station",
+        "required": false
+      },
+      {
+        "name": "destination",
+        "type": "text",
+        "label": "To",
+        "placeholder": "Destination place or station",
+        "required": false
+      },
+      {
+        "name": "travel_date",
+        "type": "date",
+        "label": "Travel date",
+        "placeholder": "",
+        "required": false
+      },
+      {
+        "name": "passenger_count",
+        "type": "number",
+        "label": "Passengers",
+        "placeholder": "How many passengers",
+        "required": false
+      }
+    ],
+    "deployment_status": "draft",
+    "documents": [],
+    "email_settings": {},
+    "tool_settings": [],
+    "behavior": "supported",
+    "readiness": {
+      "available_now": [
+        "browser_apply_linkedin_action: browser-assisted workflow is ready"
+      ],
+      "still_needed": [],
+      "notes": [
+        "No knowledge documents attached yet",
+        "Runs manually right now"
+      ]
+    },
+    "task_spec": {
+      "user_goal": "Book a movie ticket",
+      "action_types": [
+        "execute_workflow"
+      ],
+      "task_complexity": "single_step",
+      "trigger_type": "manual",
+      "trigger_details": "",
+      "approval_required": false,
+      "required_inputs": [
+        "input_text"
+      ],
+      "provided_inputs": {
+        "input_text": "an agent for movie ticket booking",
+        "recipient": "",
+        "message_body": "",
+        "subject": "",
+        "file_path": ""
+      },
+      "missing_inputs": [],
+      "needs_external_tools": true,
+      "external_tool_hints": [
+        "external_api_or_service"
+      ],
+      "specialization_tags": [
+        "booking"
+      ],
+      "notes": "",
+      "execution_preference": "execute",
+      "field_definitions": [
+        {
+          "name": "input_text",
+          "type": "textarea",
+          "label": "Booking details",
+          "placeholder": "Describe the trip, ticket type, and any preferences",
+          "required": true
+        },
+        {
+          "name": "origin",
+          "type": "text",
+          "label": "From",
+          "placeholder": "Starting place or station",
+          "required": false
+        },
+        {
+          "name": "destination",
+          "type": "text",
+          "label": "To",
+          "placeholder": "Destination place or station",
+          "required": false
+        },
+        {
+          "name": "travel_date",
+          "type": "date",
+          "label": "Travel date",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "name": "passenger_count",
+          "type": "number",
+          "label": "Passengers",
+          "placeholder": "How many passengers",
+          "required": false
+        }
+      ]
+    },
+    "created_at": "2026-03-20T09:39:02.357414+00:00",
+    "updated_at": "2026-03-20T09:39:02.357414+00:00"
+  },
+  {
+    "id": "9d86f960",
+    "name": "Send a countdown to my email for every minute",
+    "goal": "Send a countdown via email every minute",
+    "primary_action": "communicate",
+    "task_complexity": "single_step",
+    "trigger_type": "manual",
+    "trigger_details": "",
+    "approval_required": true,
+    "required_inputs": [
+      "recipient",
+      "message_body",
+      "subject"
+    ],
+    "missing_inputs": [
+      "recipient",
+      "message_body",
+      "subject"
+    ],
+    "tools": [
+      "send_email_action"
+    ],
+    "workflow_steps": [
+      "trigger:manual",
+      "interpret_request",
+      "plan_tools",
+      "apply_behavior_policy",
+      "approval_gate",
+      "communicate -> send_email_action"
+    ],
+    "runtime_fields": [
+      {
+        "name": "recipient",
+        "type": "email",
+        "label": "Recipient Email",
+        "placeholder": "Enter the email address of the recipient",
+        "required": true
+      },
+      {
+        "name": "message_body",
+        "type": "textarea",
+        "label": "Message Body",
+        "placeholder": "Enter the countdown message body",
+        "required": true
+      },
+      {
+        "name": "subject",
+        "type": "text",
+        "label": "Subject",
+        "placeholder": "Enter the email subject",
+        "required": true
+      }
+    ],
+    "deployment_status": "deployed",
+    "documents": [],
+    "email_settings": {},
+    "tool_settings": [
+      {
+        "tool_name": "send_email_action",
+        "setting_key": "email",
+        "title": "Email Settings",
+        "description": "Emails will be sent from this address. The recipient still comes from the user's message.",
+        "fields": [
+          {
+            "name": "sender_email",
+            "label": "Sender email",
+            "type": "email",
+            "required": true,
+            "secret": false
+          },
+          {
+            "name": "app_password",
+            "label": "App password",
+            "type": "password",
+            "required": true,
+            "secret": true
+          }
+        ],
+        "values": {
+          "sender_email": "kabhilan2905@gmail.com",
+          "app_password": "nlrmvjkvqabfklyi"
+        }
+      }
+    ],
+    "behavior": "ask_clarification",
+    "readiness": {
+      "available_now": [
+        "send_email_action: ready to send from kabhilan2905@gmail.com"
+      ],
+      "still_needed": [
+        "A target person or destination is still needed",
+        "The message text is still needed",
+        "Missing input: subject"
+      ],
+      "notes": [
+        "No knowledge documents attached yet",
+        "Runs manually right now",
+        "This agent should confirm before risky actions"
+      ]
+    },
+    "task_spec": {
+      "user_goal": "Send a countdown via email every minute",
+      "action_types": [
+        "communicate"
+      ],
+      "task_complexity": "single_step",
+      "trigger_type": "manual",
+      "trigger_details": "",
+      "approval_required": true,
+      "required_inputs": [
+        "recipient",
+        "message_body",
+        "subject"
+      ],
+      "provided_inputs": {
+        "input_text": "Send a countdown to my email for every minute",
+        "recipient": "",
+        "message_body": "",
+        "subject": "",
+        "file_path": ""
+      },
+      "missing_inputs": [
+        "recipient",
+        "message_body",
+        "subject"
+      ],
+      "needs_external_tools": true,
+      "external_tool_hints": [
+        "smtp"
+      ],
+      "specialization_tags": [
+        "notification",
+        "timing"
+      ],
+      "notes": "",
+      "execution_preference": "execute",
+      "field_definitions": [
+        {
+          "name": "recipient",
+          "type": "email",
+          "label": "Recipient Email",
+          "placeholder": "Enter the email address of the recipient",
+          "required": true
+        },
+        {
+          "name": "message_body",
+          "type": "textarea",
+          "label": "Message Body",
+          "placeholder": "Enter the countdown message body",
+          "required": true
+        },
+        {
+          "name": "subject",
+          "type": "text",
+          "label": "Subject",
+          "placeholder": "Enter the email subject",
+          "required": true
+        }
+      ]
+    },
+    "created_at": "2026-03-20T11:06:23.578172+00:00",
+    "updated_at": "2026-03-20T11:08:12.189226+00:00"
+  },
+  {
+    "id": "735078b1",
+    "name": "Create a agent for web scrap for amazon",
+    "goal": "Create an agent to perform web scraping on Amazon",
+    "primary_action": "generate",
+    "task_complexity": "single_step",
+    "trigger_type": "manual",
+    "trigger_details": "",
+    "approval_required": false,
+    "required_inputs": [
+      "input_text"
+    ],
+    "missing_inputs": [],
+    "tools": [
+      "generate_code"
+    ],
+    "workflow_steps": [
+      "trigger:manual",
+      "interpret_request",
+      "plan_tools",
+      "apply_behavior_policy",
+      "generate -> generate_code"
+    ],
+    "runtime_fields": [
+      {
+        "name": "input_text",
+        "type": "textarea",
+        "label": "Scraping details",
+        "placeholder": "Describe the scraping task, including URLs and data to be extracted",
+        "required": true
+      }
+    ],
+    "deployment_status": "draft",
+    "documents": [],
+    "email_settings": {},
+    "tool_settings": [],
+    "behavior": "supported",
+    "readiness": {
+      "available_now": [
+        "generate_code: ready inside the app"
+      ],
+      "still_needed": [],
+      "notes": [
+        "No knowledge documents attached yet",
+        "Runs manually right now"
+      ]
+    },
+    "task_spec": {
+      "user_goal": "Create an agent to perform web scraping on Amazon",
+      "action_types": [
+        "generate"
+      ],
+      "task_complexity": "single_step",
+      "trigger_type": "manual",
+      "trigger_details": "",
+      "approval_required": false,
+      "required_inputs": [
+        "input_text"
+      ],
+      "provided_inputs": {
+        "input_text": "Create a agent for web scrap for amazon",
+        "recipient": "",
+        "message_body": "",
+        "subject": "",
+        "file_path": ""
+      },
+      "missing_inputs": [],
+      "needs_external_tools": false,
+      "external_tool_hints": [
+        "local_llm"
+      ],
+      "specialization_tags": [
+        "coding"
+      ],
+      "notes": "",
+      "execution_preference": "execute",
+      "field_definitions": [
+        {
+          "name": "input_text",
+          "type": "textarea",
+          "label": "Scraping details",
+          "placeholder": "Describe the scraping task, including URLs and data to be extracted",
+          "required": true
+        }
+      ]
+    },
+    "created_at": "2026-03-20T11:11:06.940401+00:00",
+    "updated_at": "2026-03-20T11:11:06.940401+00:00"
+  },
+  {
+    "id": "f6e8d61a",
+    "name": "develop a agent for note calender",
+    "goal": "develop an agent for Google Calendar",
+    "primary_action": "generate",
+    "task_complexity": "multi_step",
+    "trigger_type": "manual",
+    "trigger_details": "",
+    "approval_required": false,
+    "required_inputs": [
+      "calendar_id",
+      "event_name",
+      "date_time"
+    ],
+    "missing_inputs": [
+      "calendar_id",
+      "event_name",
+      "date_time"
+    ],
+    "tools": [
+      "generate_code",
+      "summarize_text",
+      "correct_code"
+    ],
+    "workflow_steps": [
+      "trigger:manual",
+      "interpret_request",
+      "plan_tools",
+      "apply_behavior_policy",
+      "generate -> generate_code",
+      "analyze -> summarize_text",
+      "transform -> correct_code"
+    ],
+    "runtime_fields": [
+      {
+        "name": "calendar_id",
+        "label": "Calendar Id",
+        "type": "text",
+        "placeholder": "Enter calendar id",
+        "required": true
+      },
+      {
+        "name": "event_name",
+        "label": "Event Name",
+        "type": "text",
+        "placeholder": "Enter event name",
+        "required": true
+      },
+      {
+        "name": "date_time",
+        "label": "Date Time",
+        "type": "text",
+        "placeholder": "Enter date time",
+        "required": true
+      },
+      {
+        "name": "runtime_file",
+        "label": "Upload file",
+        "type": "file",
+        "placeholder": "",
+        "required": false,
+        "accept": ".txt,.pdf,.md,.doc,.docx,.csv"
+      }
+    ],
+    "deployment_status": "draft",
+    "documents": [],
+    "email_settings": {},
+    "tool_settings": [],
+    "behavior": "ask_clarification",
+    "readiness": {
+      "available_now": [
+        "generate_code: ready inside the app",
+        "summarize_text: ready inside the app",
+        "correct_code: ready inside the app"
+      ],
+      "still_needed": [
+        "Missing input: calendar_id",
+        "Missing input: event_name",
+        "Missing input: date_time"
+      ],
+      "notes": [
+        "No knowledge documents attached yet",
+        "Runs manually right now"
+      ]
+    },
+    "task_spec": {
+      "user_goal": "develop an agent for Google Calendar",
+      "action_types": [
+        "generate",
+        "analyze",
+        "transform"
+      ],
+      "task_complexity": "multi_step",
+      "trigger_type": "manual",
+      "trigger_details": "",
+      "approval_required": false,
+      "required_inputs": [
+        "calendar_id",
+        "event_name",
+        "date_time"
+      ],
+      "provided_inputs": {
+        "input_text": "develop a agent for note calender",
+        "recipient": "",
+        "message_body": "",
+        "subject": "",
+        "file_path": ""
+      },
+      "missing_inputs": [
+        "calendar_id",
+        "event_name",
+        "date_time"
+      ],
+      "needs_external_tools": false,
+      "external_tool_hints": [],
+      "specialization_tags": [
+        "calendar",
+        "google_calendar"
+      ],
+      "notes": "",
+      "execution_preference": "execute",
+      "field_definitions": []
+    },
+    "created_at": "2026-03-20T12:14:21.253651+00:00",
+    "updated_at": "2026-03-20T12:14:21.253651+00:00"
+  }
+]

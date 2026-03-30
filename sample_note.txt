@@ -1,0 +1,2 @@
+The HR team reviews candidate resumes every Friday and manually writes shortlist notes for the hiring manager.
+The team wants a faster way to summarize candidates, identify strengths, and highlight concerns before interviews.

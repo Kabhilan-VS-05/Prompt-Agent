@@ -1,0 +1,74 @@
+[
+  {
+    "session_id": "45f10b3a",
+    "agent_id": "dcc2408d",
+    "title": "Send a message to kabhilanvs.23msc@kongu.edu",
+    "created_at": "2026-03-20T09:22:47.574535+00:00",
+    "updated_at": "2026-03-20T09:23:33.894544+00:00",
+    "last_message": "What should the subject line be?",
+    "message_count": 4
+  },
+  {
+    "session_id": "31004a43",
+    "agent_id": "dcc2408d",
+    "title": "Hello from thread two",
+    "created_at": "2026-03-20T09:22:47.578177+00:00",
+    "updated_at": "2026-03-20T09:24:13.017054+00:00",
+    "last_message": "This is a little outside this agent's main job, but here's the answer: Hello! It seems you're trying to reach out to kabhilanvs.23msc@kongu.edu. How can I assis",
+    "message_count": 2
+  },
+  {
+    "session_id": "4368b1b5",
+    "agent_id": "dcc2408d",
+    "title": "New chat",
+    "created_at": "2026-03-20T09:27:12.950823+00:00",
+    "updated_at": "2026-03-20T09:27:12.950823+00:00",
+    "last_message": "",
+    "message_count": 0
+  },
+  {
+    "session_id": "bd1ea8a7",
+    "agent_id": "dcc2408d",
+    "title": "New chat",
+    "created_at": "2026-03-20T09:27:13.137152+00:00",
+    "updated_at": "2026-03-20T09:27:13.137152+00:00",
+    "last_message": "",
+    "message_count": 0
+  },
+  {
+    "session_id": "24ff7136",
+    "agent_id": "9d86f960",
+    "title": "send to my mail: kabhilanvs.23msc@kongu.edu",
+    "created_at": "2026-03-20T11:08:32.169836+00:00",
+    "updated_at": "2026-03-20T11:10:05.438706+00:00",
+    "last_message": "This is a little outside this agent's main job, but here's the result: The message \"the count down\" has been sent to kabhilanvs.23msc@kongu.edu from your email,",
+    "message_count": 4
+  },
+  {
+    "session_id": "9e27127c",
+    "agent_id": "735078b1",
+    "title": "I already given the amazon company",
+    "created_at": "2026-03-20T11:13:09.936363+00:00",
+    "updated_at": "2026-03-20T11:18:15.483154+00:00",
+    "last_message": "This is a little outside this agent's main job, but here's the answer: The current CEO of Microsoft is Satya Nadella.",
+    "message_count": 8
+  },
+  {
+    "session_id": "45593799",
+    "agent_id": "f6e8d61a",
+    "title": "hi",
+    "created_at": "2026-03-20T12:16:04.263038+00:00",
+    "updated_at": "2026-03-20T12:16:17.200438+00:00",
+    "last_message": "Hello! How can I assist you today? Are you looking to schedule something or need help with your Google Calendar?",
+    "message_count": 2
+  },
+  {
+    "session_id": "335c6355",
+    "agent_id": "735078b1",
+    "title": "New chat",
+    "created_at": "2026-03-20T12:25:10.311686+00:00",
+    "updated_at": "2026-03-20T12:25:10.311686+00:00",
+    "last_message": "",
+    "message_count": 0
+  }
+]

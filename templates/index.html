@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combined AI Agent Builder</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container py-5">
+        <div class="hero mb-4">
+            <h1><i class="bi bi-cpu"></i> Combined AI Agent Builder</h1>
+            <p class="text-muted">Create an agent from plain language and chat with the same backend policy engine.</p>
+        </div>
+
+        <div class="card p-4 mb-4">
+            <h5>Create Agent</h5>
+            <div class="input-group mt-3">
+                <textarea id="userInput" class="form-control text-input" rows="3"
+                    placeholder="Describe what the agent should do..." onkeydown="handleEnter(event)"></textarea>
+                <button id="micBtn" class="btn btn-outline-secondary" onclick="startVoice()"><i
+                        class="bi bi-mic"></i></button>
+                <button id="buildBtn" class="btn btn-primary" onclick="createAgent()"><i class="bi bi-lightning"></i>
+                    Build</button>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="card p-3 h-100">
+                    <h5>Saved Agents</h5>
+                    <ul id="agentList" class="list-group mt-2"></ul>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div id="agentCard" class="card p-4 mb-4" style="display:none;">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Agent Details</h5>
+                        <div class="d-flex gap-2">
+                            <button id="deployBtn" class="btn btn-dark btn-sm" onclick="deployAgent()"><i
+                                    class="bi bi-rocket-takeoff"></i> Deploy</button>
+                            <button id="deleteBtn" class="btn btn-outline-danger btn-sm" onclick="deleteAgent()"><i
+                                    class="bi bi-trash"></i> Delete</button>
+                        </div>
+                    </div>
+                    <div class="grid-details mt-3">
+                        <div><b>Name:</b> <span id="name"></span></div>
+                        <div><b>Goal:</b> <span id="goal"></span></div>
+                        <div><b>Primary Action:</b> <span id="primaryAction"></span></div>
+                        <div><b>Complexity:</b> <span id="complexity"></span></div>
+                        <div><b>Trigger:</b> <span id="triggerType"></span></div>
+                        <div><b>Trigger Details:</b> <span id="triggerDetails"></span></div>
+                        <div><b>Tools:</b> <span id="tools"></span></div>
+                        <div><b>Behavior:</b> <span id="behavior"></span></div>
+                        <div><b>Approval Required:</b> <span id="approvalRequired"></span></div>
+                        <div><b>Deployment:</b> <span id="deploymentStatus"></span></div>
+                    </div>
+                    <div class="mt-3">
+                        <b>Task Inputs:</b>
+                        <div id="runtimeFields" class="row g-2 mt-1"></div>
+                    </div>
+
+                    <div class="mt-4 border-top pt-3">
+                        <button id="toggleDetailsBtn" class="btn btn-outline-secondary btn-sm"
+                            onclick="toggleDetails()">
+                            <i class="bi bi-chevron-expand"></i> Show Technical Info
+                        </button>
+                        <div id="advancedDetails" style="display:none;" class="mt-3">
+                            <div>
+                                <b>Required Inputs:</b> <span id="requiredInputs"></span>
+                            </div>
+                            <div class="mt-2">
+                                <b>Missing Inputs:</b> <span id="missingInputs"></span>
+                            </div>
+                            <div class="mt-3">
+                                <b>Workflow Steps:</b>
+                                <ul id="workflowSteps" class="workflow-list mt-2"></ul>
+                            </div>
+                            <div class="mt-3">
+                                <b>Ready Right Now:</b>
+                                <ul id="readyList" class="workflow-list mt-2"></ul>
+                            </div>
+                            <div class="mt-3">
+                                <b>Still Needed:</b>
+                                <ul id="neededList" class="workflow-list mt-2"></ul>
+                            </div>
+                            <div class="mt-3">
+                                <b>Builder Notes:</b>
+                                <ul id="notesList" class="workflow-list mt-2"></ul>
+                            </div>
+                            <div class="mt-3">
+                                <b>Knowledge Documents:</b>
+                                <ul id="documentList" class="workflow-list mt-2"></ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="knowledge-panel mt-3">
+                        <div class="row g-2">
+                            <div class="col-md-4">
+                                <input type="text" id="docTitle" class="form-control" placeholder="Document title">
+                            </div>
+                            <div class="col-md-8">
+                                <textarea id="docContent" class="form-control" rows="3"
+                                    placeholder="Paste company knowledge, policy, FAQs, notes, or workflow instructions..."></textarea>
+                            </div>
+                        </div>
+                        <button id="attachDocBtn" class="btn btn-outline-primary btn-sm mt-2"
+                            onclick="attachDocument()"><i class="bi bi-journal-plus"></i> Attach Knowledge</button>
+                    </div>
+                    <div id="toolSettingsSection" class="knowledge-panel mt-3" style="display:none;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <b id="toolSettingsTitle">Tool Settings</b>
+                        </div>
+                        <div id="toolSettingsDescription" class="small text-muted mt-2"></div>
+                        <div id="toolSettingsFields" class="row g-2 mt-1"></div>
+                        <button id="saveToolBtn" class="btn btn-outline-secondary btn-sm mt-2"
+                            onclick="saveToolSettings()"><i class="bi bi-sliders"></i> Save Tool Settings</button>
+                    </div>
+                </div>
+
+                <div id="chatBox" class="card p-4" style="display:none;">
+                    <div class="d-flex justify-content-between align-items-center gap-3 flex-wrap">
+                        <h5 class="mb-0">Chat With Agent</h5>
+                        <div class="d-flex align-items-center gap-2">
+                            <button id="newChatBtn" class="btn btn-outline-secondary btn-sm" onclick="startNewChat()">
+                                <i class="bi bi-plus-square"></i> New Chat
+                            </button>
+                            <div class="form-check form-switch mb-0">
+                                <input class="form-check-input" type="checkbox" id="realExecution">
+                                <label class="form-check-label" for="realExecution">Real execution</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="thread-strip mt-3">
+                        <div class="small text-muted mb-2">Separate chats keep separate memory for this agent.</div>
+                        <div id="threadList" class="thread-list"></div>
+                    </div>
+
+                    <div id="chatArea" class="chat-area mt-3"></div>
+
+                    <div class="input-group mt-3">
+                        <textarea id="message" class="form-control text-input" rows="3"
+                            placeholder="Type your message..." onkeydown="handleChatEnter(event)"></textarea>
+                        <button id="sendBtn" class="btn btn-success" onclick="sendMessage()"><i
+                                class="bi bi-send"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let agentData;
+        let currentSessionId = null;
+        const originalButtonHtml = {};
+        function setBtnLoading(btnId, isLoading) {
+            const btn = document.getElementById(btnId);
+            if (!btn) return;
+            if (isLoading) {
+                originalButtonHtml[btnId] = btn.innerHTML;
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>';
+                btn.disabled = true;
+            } else {
+                btn.innerHTML = originalButtonHtml[btnId] || btn.innerHTML;
+                btn.disabled = false;
+            }
+        }
+
+        function toggleDetails() {
+            const el = document.getElementById('advancedDetails');
+            const btn = document.getElementById('toggleDetailsBtn');
+            if (el.style.display === 'none') {
+                el.style.display = 'block';
+                btn.innerHTML = '<i class="bi bi-chevron-contract"></i> Hide Technical Info';
+            } else {
+                el.style.display = 'none';
+                btn.innerHTML = '<i class="bi bi-chevron-expand"></i> Show Technical Info';
+            }
+        }
+        function handleEnter(e) {
+            if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                createAgent();
+            }
+        }
+        function handleChatEnter(e) {
+            if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        }
+
+        async function loadAgents() {
+            const res = await fetch("/agents");
+            const agents = await res.json();
+            updateAgentList(agents);
+        }
+
+        async function loadThreads(agentId) {
+            const res = await fetch(`/chat-threads?agent_id=${encodeURIComponent(agentId)}`);
+            return await res.json();
+        }
+
+        async function createAgent() {
+            const input = document.getElementById("userInput").value.trim();
+            if (!input) return;
+            setBtnLoading("buildBtn", true);
+            const res = await fetch("/create-agent", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ input })
+            });
+            const data = await res.json();
+            setBtnLoading("buildBtn", false);
+            if (data.error) {
+                alert(data.error);
+                return;
+            }
+            updateAgentList(data.all_agents);
+            selectAgent(data.agent);
+        }
+
+        function updateAgentList(agents) {
+            const list = document.getElementById("agentList");
+            list.innerHTML = "";
+            agents.forEach(agent => {
+                const item = document.createElement("li");
+                item.className = "list-group-item list-group-item-action";
+                item.innerHTML = `<i class="bi bi-robot me-2"></i>${agent.name}`;
+                item.onclick = () => selectAgent(agent);
+                list.appendChild(item);
+            });
+        }
+
+        function selectAgent(agent) {
+            agentData = agent;
+            currentSessionId = null;
+            document.getElementById("agentCard").style.display = "block";
+            document.getElementById("chatBox").style.display = "block";
+            document.getElementById("name").innerText = agent.name;
+            document.getElementById("goal").innerText = agent.goal;
+            document.getElementById("primaryAction").innerText = agent.primary_action;
+            document.getElementById("complexity").innerText = agent.task_complexity;
+            document.getElementById("triggerType").innerText = agent.trigger_type || "manual";
+            document.getElementById("triggerDetails").innerText = agent.trigger_details || "None";
+            document.getElementById("tools").innerText = (agent.tools || []).join(", ") || "None";
+            document.getElementById("behavior").innerText = agent.behavior || "unknown";
+            document.getElementById("approvalRequired").innerText = agent.approval_required ? "Yes" : "No";
+            document.getElementById("deploymentStatus").innerText = agent.deployment_status || "draft";
+            document.getElementById("requiredInputs").innerText = (agent.required_inputs || []).join(", ") || "None";
+            document.getElementById("missingInputs").innerText = (agent.missing_inputs || []).join(", ") || "None";
+            renderWorkflow(agent.workflow_steps || []);
+            renderRuntimeFields(agent.runtime_fields || []);
+            renderInfoList("readyList", agent.readiness?.available_now || []);
+            renderInfoList("neededList", agent.readiness?.still_needed || []);
+            renderInfoList("notesList", agent.readiness?.notes || []);
+            renderDocuments(agent.documents || []);
+            renderToolSettings(agent.tool_settings || []);
+            document.getElementById("chatArea").innerHTML = "";
+            loadThreads(agent.id).then(threads => {
+                renderThreadList(threads);
+                if (threads.length) {
+                    selectThread(threads[0].session_id);
+                }
+            });
+        }
+
+        function renderThreadList(threads) {
+            const container = document.getElementById("threadList");
+            container.innerHTML = "";
+            if (!threads.length) {
+                const empty = document.createElement("div");
+                empty.className = "small text-muted";
+                empty.textContent = "No chat history yet. Start a new chat to keep this conversation separate.";
+                container.appendChild(empty);
+                return;
+            }
+            threads.forEach(thread => {
+                const button = document.createElement("button");
+                button.className = `thread-pill ${thread.session_id === currentSessionId ? "active" : ""}`;
+                button.textContent = thread.title || "New chat";
+                button.onclick = () => selectThread(thread.session_id);
+                container.appendChild(button);
+            });
+        }
+
+        async function startNewChat() {
+            if (!agentData) return;
+            const res = await fetch("/chat-threads", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ agent_id: agentData.id })
+            });
+            const data = await res.json();
+            if (data.error) {
+                alert(data.error);
+                return;
+            }
+            currentSessionId = data.thread.session_id;
+            renderThreadList(data.threads || []);
+            document.getElementById("chatArea").innerHTML = "";
+        }
+
+        async function selectThread(sessionId) {
+            currentSessionId = sessionId;
+            const res = await fetch(`/chat-history?session_id=${encodeURIComponent(sessionId)}`);
+            const data = await res.json();
+            if (data.error) {
+                alert(data.error);
+                return;
+            }
+            const threads = await loadThreads(agentData.id);
+            renderThreadList(threads);
+            const chatArea = document.getElementById("chatArea");
+            chatArea.innerHTML = "";
+            (data.messages || []).forEach(item => {
+                addMessage(item.role === "assistant" ? "agent" : item.role, item.content);
+            });
+        }
+
+        function renderWorkflow(steps) {
+            const workflow = document.getElementById("workflowSteps");
+            workflow.innerHTML = "";
+            steps.forEach(step => {
+                const item = document.createElement("li");
+                item.textContent = step;
+                workflow.appendChild(item);
+            });
+            if (!steps.length) {
+                const item = document.createElement("li");
+                item.textContent = "No workflow steps available.";
+                workflow.appendChild(item);
+            }
+        }
+
+        function renderRuntimeFields(fields) {
+            const container = document.getElementById("runtimeFields");
+            container.innerHTML = "";
+            fields.forEach(field => {
+                const col = document.createElement("div");
+                col.className = field.type === "textarea" ? "col-12" : "col-md-6";
+                if (field.type === "textarea") {
+                    col.innerHTML = `
+    <label class="form-label small">${field.label}</label>
+    <textarea class="form-control" rows="3" data-runtime-field="${field.name}"
+        placeholder="${field.placeholder || ''}"></textarea>
+    `;
+                } else if (field.type === "file") {
+                    col.innerHTML = `
+    <label class="form-label small">${field.label}</label>
+    <input class="form-control" type="file" data-runtime-field="${field.name}" ${field.accept ?
+                            `accept="${field.accept}" ` : ""}>
+    `;
+                } else {
+                    col.innerHTML = `
+    <label class="form-label small">${field.label}</label>
+    <input class="form-control" type="${field.type || 'text'}" data-runtime-field="${field.name}"
+        placeholder="${field.placeholder || ''}">
+    `;
+                }
+                container.appendChild(col);
+            });
+            if (!fields.length) {
+                const note = document.createElement("div");
+                note.className = "small text-muted";
+                note.textContent = "No extra task fields are needed for this agent right now.";
+                container.appendChild(note);
+            }
+        }
+
+        function renderDocuments(documents) {
+            const list = document.getElementById("documentList");
+            list.innerHTML = "";
+            documents.forEach(doc => {
+                const item = document.createElement("li");
+                item.textContent = `${doc.title} (${doc.source || "manual"})`;
+                list.appendChild(item);
+            });
+            if (!documents.length) {
+                const item = document.createElement("li");
+                item.textContent = "No knowledge attached yet.";
+                list.appendChild(item);
+            }
+        }
+
+        function renderInfoList(elementId, items) {
+            const list = document.getElementById(elementId);
+            list.innerHTML = "";
+            items.forEach(item => {
+                const li = document.createElement("li");
+                li.textContent = item;
+                list.appendChild(li);
+            });
+            if (!items.length) {
+                const li = document.createElement("li");
+                li.textContent = "Nothing extra to show.";
+                list.appendChild(li);
+            }
+        }
+
+        async function deployAgent() {
+            if (!agentData) return;
+            setBtnLoading("deployBtn", true);
+            const res = await fetch("/deploy-agent", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ agent_id: agentData.id })
+            });
+            const data = await res.json();
+            setBtnLoading("deployBtn", false);
+            if (data.error) {
+                alert(data.error);
+                return;
+            }
+            updateAgentList(data.all_agents);
+            selectAgent(data.agent);
+        }
+
+        async function attachDocument() {
+            if (!agentData) return;
+            const title = document.getElementById("docTitle").value.trim();
+            const content = document.getElementById("docContent").value.trim();
+            if (!title || !content) {
+                alert("Provide both a document title and content.");
+                return;
+            }
+            setBtnLoading("attachDocBtn", true);
+            const res = await fetch("/agent-documents", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    agent_id: agentData.id,
+                    title,
+                    content
+                })
+            });
+            const data = await res.json();
+            setBtnLoading("attachDocBtn", false);
+            if (data.error) {
+                alert(data.error);
+                return;
+            }
+            agentData = data.agent;
+            selectAgent(agentData);
+            document.getElementById("docTitle").value = "";
+            document.getElementById("docContent").value = "";
+        }
+
+        function renderToolSettings(toolSettings) {
+            const section = document.getElementById("toolSettingsSection");
+            const title = document.getElementById("toolSettingsTitle");
+            const description = document.getElementById("toolSettingsDescription");
+            const fields = document.getElementById("toolSettingsFields");
+            fields.innerHTML = "";
+
+            if (!toolSettings.length) {
+                section.style.display = "none";
+                return;
+            }
+
+            const setting = toolSettings[0];
+            section.style.display = "block";
+            title.innerText = setting.title || "Tool Settings";
+            description.innerText = setting.description || "";
+            section.dataset.settingKey = setting.setting_key;
+
+            (setting.fields || []).forEach(field => {
+                const col = document.createElement("div");
+                col.className = "col-md-6";
+                col.innerHTML = `
+    <label class="form-label small">${field.label}</label>
+    <input type="${field.type || 'text'}" class="form-control" data-setting-field="${field.name}"
+        value="${(setting.values && setting.values[field.name]) || ''}" placeholder="${field.label}">
+    `;
+                fields.appendChild(col);
+            });
+        }
+
+        async function saveToolSettings() {
+            if (!agentData) return;
+            const section = document.getElementById("toolSettingsSection");
+            const settingKey = section.dataset.settingKey;
+            if (!settingKey) {
+                return;
+            }
+            const values = {};
+            document.querySelectorAll("[data-setting-field]").forEach(input => {
+                values[input.dataset.settingField] = input.value.trim();
+            });
+            if (Object.values(values).some(value => !value)) {
+                alert("Fill in all required tool settings.");
+                return;
+            }
+            setBtnLoading("saveToolBtn", true);
+            const res = await fetch("/agent-tool-settings", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    agent_id: agentData.id,
+                    setting_key: settingKey,
+                    values
+                })
+            });
+            const data = await res.json();
+            setBtnLoading("saveToolBtn", false);
+            if (data.error) {
+                alert(data.error);
+                return;
+            }
+            updateAgentList(data.all_agents || []);
+            agentData = data.agent;
+            selectAgent(agentData);
+        }
+
+        async function deleteAgent() {
+            if (!agentData) return;
+            if (!confirm(`Delete agent "${agentData.name}"?`)) return;
+            setBtnLoading("deleteBtn", true);
+            const res = await fetch("/delete-agent", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ agent_id: agentData.id })
+            });
+            const data = await res.json();
+            setBtnLoading("deleteBtn", false);
+            if (data.error) {
+                alert(data.error);
+                return;
+            }
+            agentData = null;
+            document.getElementById("agentCard").style.display = "none";
+            document.getElementById("chatBox").style.display = "none";
+            document.getElementById("chatArea").innerHTML = "";
+            updateAgentList(data.all_agents || []);
+        }
+
+        async function sendMessage() {
+            const messageInput = document.getElementById("message");
+            const message = messageInput.value.trim();
+            if (!agentData) return;
+
+            const taskInputs = {};
+            let runtimeFile = null;
+            document.querySelectorAll("[data-runtime-field]").forEach(input => {
+                if (input.type === "file") {
+                    if (input.files && input.files[0]) {
+                        runtimeFile = input.files[0];
+                    }
+                } else if (input.value.trim()) {
+                    taskInputs[input.dataset.runtimeField] = input.value.trim();
+                }
+            });
+
+            if (!message && Object.keys(taskInputs).length === 0 && !runtimeFile) return;
+
+            addMessage("user", message || "Run with provided task inputs");
+            messageInput.value = "";
+            setBtnLoading("sendBtn", true);
+
+            const formData = new FormData();
+            formData.append("agent", JSON.stringify(agentData));
+            formData.append("message", message);
+            formData.append("real_execution", document.getElementById("realExecution").checked ? "true" : "false");
+            formData.append("task_inputs", JSON.stringify(taskInputs));
+            if (currentSessionId) {
+                formData.append("session_id", currentSessionId);
+            }
+            if (runtimeFile) {
+                formData.append("runtime_file", runtimeFile);
+            }
+
+            const res = await fetch("/chat", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await res.json();
+            setBtnLoading("sendBtn", false);
+
+            if (data.session_id) {
+                currentSessionId = data.session_id;
+            }
+            if (agentData) {
+                loadThreads(agentData.id).then(renderThreadList);
+            }
+            addMessage("agent", data.reply || data.message || "No response");
+        }
+
+        function addMessage(sender, text) {
+            const chatArea = document.getElementById("chatArea");
+            const msgDiv = document.createElement("div");
+            msgDiv.className = sender === "user" ? "user-msg" : "agent-msg";
+            msgDiv.innerText = text;
+            chatArea.appendChild(msgDiv);
+            chatArea.scrollTop = chatArea.scrollHeight;
+        }
+
+        function startVoice() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                alert("Voice input is not supported in this browser.");
+                return;
+            }
+            const recognition = new SpeechRecognition();
+            recognition.start();
+            document.getElementById("micBtn").classList.add("mic-active");
+            recognition.onresult = function (event) {
+                const input = document.getElementById("userInput");
+                const transcript = event.results[0][0].transcript;
+                input.value = input.value ? `${input.value}\n${transcript}` : transcript;
+                document.getElementById("micBtn").classList.remove("mic-active");
+            };
+            recognition.onerror = function () {
+                document.getElementById("micBtn").classList.remove("mic-active");
+            };
+        }
+
+        loadAgents();
+    </script>
+</body>
+
+</html>

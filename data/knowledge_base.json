@@ -1,0 +1,23 @@
+{
+  "documents": [
+    {
+      "title": "Hiring Notes",
+      "content": "The HR team reviews candidate resumes every Friday and manually writes shortlist notes for the hiring manager.\nThe team wants a faster way to summarize candidates, identify strengths, and highlight concerns before interviews.\n"
+    },
+    {
+      "title": "HR Policy",
+      "content": "Candidates must receive interview feedback within five business days.",
+      "agent_id": "6c495128"
+    },
+    {
+      "title": "HR Policy",
+      "content": "Candidates must receive interview feedback within five business days.",
+      "agent_id": "6e6af1d4"
+    },
+    {
+      "title": "HR Policy",
+      "content": "Candidates must receive interview feedback within five business days.",
+      "agent_id": "d642b9bb"
+    }
+  ]
+}
